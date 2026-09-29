@@ -1,5 +1,5 @@
 # Proyecto integrador - Equipo Delta
-Nombre del proyecto: Apex OG
+Nombre del proyecto: Leadsales Retain
 ## Estructura
 - docs/ux: entregables de UX
 - docs/ui: entregables de UI
