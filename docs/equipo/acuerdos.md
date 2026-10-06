@@ -12,6 +12,6 @@ Lili: Diseñar y documentar la experiencia e interfaz de usuario de la solución
 
 Maria: Documentar dudas que salgan a lo largo de la exploracion del dataset, necesidades del socio formador que salga durante el planteamiento de nuestra estrategia de transformacion. Documentar las preguntas y asegurarse que sean respondidas durante las sesiones proximas que se tengan agendadas con el socioformador asi com ajustar nuestros pronsoticos, y planes a la informacion que se obtenga de estas.
 
-Salvador:
+Salvador: Diseñar y documentar la arquitectura de la información y flujos de usuario (user flows) para la aplicación. Colaborar en las pruebas de usabilidad, recabar retroalimentación durante las iteraciones de prototipado y asegurar la coherencia entre las necesidades del socio formador y la interfaz final.
 
 Emilio:
