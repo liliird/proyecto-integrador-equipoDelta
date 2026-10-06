@@ -14,4 +14,4 @@ Maria: Documentar dudas que salgan a lo largo de la exploracion del dataset, nec
 
 Salvador:
 
-Emilio:
+Emilio: Apoyar en la investigación y análisis de las necesidades del usuario, colaborar en la creación de propuestas de UX/UI y participar en la elaboración de wireframes y prototipos. También apoyar en la revisión de las propuestas del equipo y en la organización de los archivos y avances del proyecto.
