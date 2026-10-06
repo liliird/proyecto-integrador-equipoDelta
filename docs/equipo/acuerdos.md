@@ -8,7 +8,7 @@ Ejemplo: Agrega guion de entrevista para el cliente
 Siempre hacer git pull antes de empezar y antes de subir.
  
 ## Responsabilidades
-Lili:
+Lili: Diseñar y documentar la experiencia e interfaz de usuario de la solución, definiendo estructura de navegación, organización de la información, flujos principales y elementos visuales necesarios para facilitar la interacción con la aplicación. Participar en la elaboración de wireframes y prototipos, considerando principios de usabilidad y accesibilidad. Además, apoyar en la revisión de la viabilidad técnica de las propuestas de UX/UI y en la organización de los recursos y entregables relacionados con el desarrollo mediante herramientas de control de versiones como GitHub.
 
 Maria: Documentar dudas que salgan a lo largo de la exploracion del dataset, necesidades del socio formador que salga durante el planteamiento de nuestra estrategia de transformacion. Documentar las preguntas y asegurarse que sean respondidas durante las sesiones proximas que se tengan agendadas con el socioformador asi com ajustar nuestros pronsoticos, y planes a la informacion que se obtenga de estas.
 
