@@ -1,4 +1,4 @@
-# Proyecto integrador - Equipo Delta
+# Delta Analytics Platform
 Nombre del proyecto: Churn solution
 Nombre del proyecto: Leadsales retain
 Nombre del proyecto: LeadSales foresight
