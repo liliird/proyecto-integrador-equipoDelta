@@ -1,3 +1,4 @@
+nota: Mantener actualizados los cambios del equipo antes de comenzar a trabajar.
 # Acuerdos de trabajo - Equipo N
  
 ## Convención de mensajes de commit
