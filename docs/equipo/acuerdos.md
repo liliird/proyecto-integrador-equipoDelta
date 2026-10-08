@@ -18,3 +18,16 @@ Salvador: Diseñar y documentar la arquitectura de la información y flujos de u
 Emilio: Apoyar en la investigación y análisis de las necesidades del usuario, colaborar en la creación de propuestas de UX/UI y participar en la elaboración de wireframes y prototipos. También apoyar en la revisión de las propuestas del equipo y en la organización de los archivos y avances del proyecto.
 
 Nota: Revisar los acuerdos del equipo antes de subir nuevos cambios.
+
+## Flujo de trabajo con ramas
+
+Nadie sube cambios directamente a main.
+
+Cada tarea se trabaja en su propia rama, con el prefijo del area:
+ux/ ui/ app/ docs/
+
+Todo cambio entra a main mediante un Pull Request.
+
+Cada PR lo revisa al menos un integrante distinto de quien lo abrio.
+
+Antes de crear una rama: git switch main y git pull.
