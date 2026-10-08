@@ -16,3 +16,5 @@ Maria: Documentar dudas que salgan a lo largo de la exploracion del dataset, nec
 Salvador: Diseñar y documentar la arquitectura de la información y flujos de usuario (user flows) para la aplicación. Colaborar en las pruebas de usabilidad, recabar retroalimentación durante las iteraciones de prototipado y asegurar la coherencia entre las necesidades del socio formador y la interfaz final.
 
 Emilio: Apoyar en la investigación y análisis de las necesidades del usuario, colaborar en la creación de propuestas de UX/UI y participar en la elaboración de wireframes y prototipos. También apoyar en la revisión de las propuestas del equipo y en la organización de los archivos y avances del proyecto.
+
+Nota: Revisar los acuerdos del equipo antes de subir nuevos cambios.
