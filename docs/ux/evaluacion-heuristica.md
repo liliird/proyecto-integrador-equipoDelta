@@ -124,7 +124,7 @@ Ninguno es severidad 4: la tarea se pudo completar. Las propuestas de mejora cor
 
 ## Que aprendimos
 
-- **Lilian:** 
+- **Lilian:** Aprendí que una plataforma que uso seguido también puede tener muchos problemas que normalmente ignoro. Al evaluar principio por principio, empecé a fijarme en detalles, que antes solo pasaba por alto pero que en realidad hacen el proceso más largo/tedioso de lo que podría ser.
 - **Maria:** 
 - **Emilio:** 
 - **Salvador** 
