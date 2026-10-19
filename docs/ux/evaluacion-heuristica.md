@@ -126,5 +126,5 @@ Ninguno es severidad 4: la tarea se pudo completar. Las propuestas de mejora cor
 
 - **Lilian:** Aprendí que una plataforma que uso seguido también puede tener muchos problemas que normalmente ignoro. Al evaluar principio por principio, empecé a fijarme en detalles, que antes solo pasaba por alto pero que en realidad hacen el proceso más largo/tedioso de lo que podría ser.
 - **Maria:** 
-- **Emilio:** 
+- **Emilio:** Aprendí que una plataforma puede funcionar correctamente y aun así tener problemas de usabilidad que hacen más lenta o confusa una tarea. Al observar el recorrido en la Biblioteca del Tec sin ayudar, fue más fácil identificar momentos de duda y entender la importancia de la visibilidad, la consistencia y la retroalimentación.
 - **Salvador** 
