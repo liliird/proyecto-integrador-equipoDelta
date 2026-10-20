@@ -126,5 +126,6 @@ Ninguno es severidad 4: la tarea se pudo completar. Las propuestas de mejora cor
 
 - **Lilian:** Aprendí que una plataforma que uso seguido también puede tener muchos problemas que normalmente ignoro. Al evaluar principio por principio, empecé a fijarme en detalles, que antes solo pasaba por alto pero que en realidad hacen el proceso más largo/tedioso de lo que podría ser.
 - **Maria:** 
+Un aprenziaje que me llevo es que las interfaces puden operar de manera correcta y aun asi presentar fricciones que le causan incomodides a los usuarios al momento de hacer uso de estas lo cual puede generar o que no disfruten su experiencia usando la plataforma o que al corto o largo plazo se vayan por un mejor competidor, en esete caso la bilbiotecTEC genera muchos delays en la cuestion de encontrar materiales en especifico y consultarlos. 
 - **Emilio:** Aprendí que una plataforma puede funcionar correctamente y aun así tener problemas de usabilidad que hacen más lenta o confusa una tarea. Al observar el recorrido en la Biblioteca del Tec sin ayudar, fue más fácil identificar momentos de duda y entender la importancia de la visibilidad, la consistencia y la retroalimentación.
 - **Salvador** 
