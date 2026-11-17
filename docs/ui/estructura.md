@@ -62,3 +62,36 @@ Lo que nos falta resolver:
 - Definir de dónde salen las miniaturas de las versiones y dónde se aloja la biblioteca de videos.
 - Definir el contenido de la explicación de parámetros de la Vista previa.
 - Corregir en Figma: la barra lateral del Inicio dice "Versiones" y debería decir "Recuperación"; la segunda gráfica de barras del Inicio debe ser de dudas resueltas por herramienta; el selector de herramienta con sliders pertenece a la Vista previa; en el mapa de sitio faltan log_deformacion.csv, log_ayuda.csv y forma_ejemplo.csv como servicios externos.
+
+
+## Wireframe de la pantalla principal
+
+1. Quitamos "Versiones" de la navegación porque esa página no existe. Dejamos las mismas 4 opciones que en las otras pantallas: Inicio, Recuperación, Vista previa y Ayuda.
+2. Quitamos los sliders de parámetros de la barra lateral porque ninguna gráfica del tablero los usa (son de Vista previa). Dejamos el selector de herramienta como filtro para las gráficas.
+3. Cambiamos el título de la gráfica de barras derecha a "Videos de ayuda vistos por herramienta", porque en el sketch tenía casi el mismo título que la gráfica de la izquierda y no coincidía con los datos de log_ayuda.csv.
+4. Separamos el botón "Recuperar" de la alerta, porque st.warning no puede tener un botón adentro. Ahora es una alerta con un st.button que lleva a Recuperación.
+5. Igualamos el tamaño de los bloques del mismo tipo, porque en el sketch estaban disparejos.
+6. Cambiamos los rectángulos grises por componentes del kit: listas desplegables con etiqueta, tarjetas de KPI con número y variación, gráficas con ejes y etiquetas, y una tabla con columnas y filas de ejemplo.
+7. Aplicamos jerarquía visual: tres tamaños de texto, negritas solo en lo importante, azul para lo interactivo, morado como acento en la gráfica de línea, verde y rojo solo para estados, y espaciado en múltiplos de 8 con auto layout.
+8. Cambiamos el placeholder "Logo" por un nombre de plataforma.
+
+## Problemas que aparecieron con contenido real
+
+- El nombre del KPI "Minutos perdidos por cierre inesperado (prom.)" se salía de la tarjeta cuando las tarjetas quedaron de distinto ancho. Lo resolvimos dejando las tres tarjetas del mismo ancho.
+- Los nombres de archivo largos pueden no caber en la columna Archivo de la tabla. Queda pendiente hacer más ancha esa columna y cortar los nombres largos con "…".
+- El filtro Proyecto / Archivo puede tener muchas opciones, porque una persona puede tener muchos archivos. Queda pendiente cambiarlo por un campo con búsqueda.
+
+## Prueba de los cinco segundos
+
+Persona: Maria Jose (Quantix)
+
+- ¿Qué crees que hace esta pantalla? "Es como un dashboard de un programa de diseño, ¿no? algo de cuánto tiempo pierdes y de unas herramientas… no sé bien cuáles."
+- ¿Qué fue lo primero que viste? "El 12 min en grande y luego el botón azul."
+- ¿Qué harías primero si fueras el usuario? "Le picaría al botón azul de Recuperar, porque parece que algo se cerró."
+
+Ajuste: cambiamos "Mi tablero" por "Mi trabajo y recuperación", porque no quedaba claro de qué era el tablero.
+
+## Pendiente para mañana
+
+- Explicar mejor qué son las "herramientas de deformación".
+- Resolver los pendientes de contenido real: columna Archivo y filtro con búsqueda.
