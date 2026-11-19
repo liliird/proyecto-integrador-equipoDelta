@@ -95,3 +95,61 @@ Ajuste: cambiamos "Mi tablero" por "Mi trabajo y recuperación", porque no queda
 
 - Explicar mejor qué son las "herramientas de deformación".
 - Resolver los pendientes de contenido real: columna Archivo y filtro con búsqueda.
+
+## Prototipo
+
+Liga: https://www.figma.com/design/mxU6znwG5EIZjLOyv2Hw3q/Equipo-5-Plataforma?node-id=0-1&t=y21Vd86MJ89yVt0Y-1 
+
+Recorrido que cubre: el user flow "Quiero recuperar el trabajo que perdí cuando Illustrator se cerró de golpe". Desde Mi tablero, el usuario ve la alerta de cierre inesperado y da clic en "Recuperar". En Recuperación ve las versiones de cartel_feria.ai con la recomendada marcada, da clic en "Descargar versión" y se abre una ventana de confirmación. Desde ahí regresa a Mi tablero con "Volver a Mi tablero".
+
+También se puede llegar al estado vacío desde el filtro Herramienta de deformación y regresar al tablero con "Restablecer filtros". Desde todas las pantallas se puede volver a Inicio con la barra lateral.
+
+El filtro Herramienta de deformación lleva directo al estado vacío como atajo provisional, para simular que el usuario eligió una herramienta sin resultados. En la plataforma real, el desplegable mostrará las opciones.
+
+Quedó fuera: las pantallas de Vista previa y Ayuda, los filtros mostrando resultados distintos y los botones que no están en el user flow.
+
+## Prueba del prototipo
+
+Tarea: "Illustrator se te cerró de golpe mientras trabajabas en el cartel de la feria. Recupera lo que llevabas."
+Probó: integrante del Equipo Quantix
+
+### Dónde dudó
+- En el tablero tardó unos 3 segundos leyendo lo más grande (los números de los KPIs) y luego dio clic en el botón azul "Recuperar". No dudó para encontrarlo.
+- En Recuperación preguntó si podía dar clic donde fuera y le dio clic a la fila resaltada de la tabla de versiones, esperando que hiciera algo. Después vio el botón "Descargar versión".
+- Cuando se abrió la ventana de confirmación, preguntó si ya estaba bien antes de dar clic en "Volver a Mi tablero".
+
+### Lo que dijo textual
+- "¿Puedo hacer clic donde sea?"
+- "¿Ya está bien?"
+
+### Qué vamos a cambiar
+- Hacer que las filas de la tabla de versiones se puedan seleccionar, y que al elegir una se actualicen la vista previa y el detalle.
+- Agregar un texto como "Elige una versión y descárgala" para que sepa qué hacer en Recuperación.
+- Cambiar la confirmación para que deje claro que terminó.
+
+Ajustado en clase: la confirmación ahora tiene una palomita verde y dice "Listo, recuperaste tu trabajo. Ábrelo en Illustrator para seguir trabajando."
+Queda pendiente: filas seleccionables en la tabla de versiones y el texto de ayuda en Recuperación.
+
+## Sound bite
+
+Elegida: "Diseñadores en Illustrator: si el programa se cierra, tu trabajo no se va con él."
+
+La elegimos porque es la única que dice para quién es (diseñadores en Illustrator) y qué resuelve (no perder el trabajo).
+
+Otras que consideramos:
+- "Recupera en un clic lo que Illustrator te hizo perder."
+- "Para diseñadores que no quieren volver a empezar desde cero."
+- "Tu respaldo y tu ayuda, sin salir de Illustrator."
+- "Menos minutos perdidos, más tiempo diseñando."
+
+## Elevator pitch
+
+¿Cuántas veces se te ha cerrado Illustrator justo antes de guardar? En nuestras entrevistas, los diseñadores nos contaron que cada cierre les cuesta minutos de trabajo, y que cuando no saben usar una herramienta terminan buscando tutoriales fuera del programa. Illustrator les muestra cuánto trabajo han perdido, les deja recuperar su última versión en un clic y les enseña cada herramienta sin salir de su trabajo. No lo imaginamos: lo diseñamos con usuarios reales y lo probamos con personas que nunca lo habían visto. Dennos quince minutos para mostrarles el prototipo.
+
+## Pendientes de diseño
+
+- Pasar a wireframe las pantallas de Vista previa y Ayuda.
+- Hacer seleccionables las filas de la tabla de versiones y agregar el texto de ayuda en Recuperación.
+- Hacer más ancha la columna Archivo de la tabla de sesiones y cortar los nombres largos con "…".
+- Cambiar el filtro Proyecto / Archivo por un campo con búsqueda, porque una persona puede tener muchos archivos.
+- Hacer que el filtro Herramienta de deformación muestre sus opciones en lugar de ir directo al estado vacío.
