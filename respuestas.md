@@ -20,3 +20,12 @@ Tendría que guardarse en un lugar aparte que no se borre cada vez que se presio
 - **Indicadores:** el texto "vs. periodo anterior" quedó dentro de la etiqueta de color y no al lado como en el wireframe.
 - **Tabla de últimas sesiones:** las etiquetas rojas de "Inesperado" se ven como texto normal en st.dataframe.
 - **Menú de navegación:** en el wireframe es una lista de opciones con ícono. Nosotros lo pusimos con st.radio, que se ve como una lista con circulitos para elegir, sin íconos, y todavía no cambia de pantalla.
+
+## Laboratorio 10 - Medición del caché
+
+|                    | Primera carga | Al mover el filtro      |
+|--------------------|---------------|-------------------------|
+| Sin @st.cache_data | 4 s           | 2.5 s (aprox. cada vez) |
+| Con @st.cache_data | 4 s           | 0.2 s                   |
+
+Conclusión: sin caché, cada vez que movemos un filtro Streamlit vuelve a leer el archivo completo, así que tarda unos 2.5 segundos cada vez. Con @st.cache_data solo tarda la primera carga, porque después usa el resultado que ya tenía guardado.
