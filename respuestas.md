@@ -44,3 +44,26 @@ Sí: el aviso de cuentas en mora con fondo de color y el botón dentro, el menú
 
 **Con lo visto hasta hoy, ¿con cuál se inclinan? ¿Por qué?**
 La mayoría del equipo se inclina por Streamlit, porque es más sencillo de programar y no todos tenemos mucha experiencia en programación, con pocas líneas se arma el tablero y es más fácil que todos podamos entender y modificar el código. Una persona del equipo se inclina un poco por Dash, porque nos deja acercarnos más al diseño del wireframe, y quien tiene más experiencia programando podría encargarse de esa parte.
+
+# Laboratorio 12 
+## Observaciones del callback mínimo 
+
+1. **Input con un id que no existe ("colores"):** la aplicación sí arranca, pero en la página aparece un error de Dash que dice que se usó en un Input un objeto que no existe en el layout, con el id "colores". El texto de "Elegiste" ya no aparece.
+
+2. **Segundo Output ("salida2") sin crear el componente:** al cargar la página aparece un error de que "salida2" no existe en el layout. Además, la función sigue devolviendo un solo valor y Dash ahora espera dos, así que tampoco se actualiza la salida.
+
+3. **"options" en lugar de "value" en el Input:** no sale error, pero la función recibe la lista completa de opciones, así que muestra "Elegiste: ['Rojo', 'Azul', 'Verde']" y ya no cambia cuando elegimos otro color.
+
+## Bitácora de comparación final
+
+**¿En cuál de las dos escribieron menos código para el mismo resultado?**
+En Streamlit. El tablero completo con filtros funcionando nos quedó en mucho menos líneas: cada indicador es una sola línea con st.metric y no tuvimos que definir estilos ni ids. En Dash tuvimos que armar cada tarjeta con su estilo, ponerle id a cada elemento y escribir un callback con 4 Input y 10 Output.
+
+**¿En cuál entendieron mejor por qué pasaban las cosas?**
+En Dash. Como cada conexión se declara en el callback, queda claro qué filtro afecta a qué elemento. En Streamlit al principio no entendíamos por qué el contador se reiniciaba, hasta que vimos que el archivo se vuelve a ejecutar completo en cada interacción.
+
+**¿Qué les dio más problemas en Streamlit? ¿Y en Dash?**
+En Streamlit, el modelo de reejecución (el contador que no pasaba de 1) y que no pudimos acomodar algunos elementos igual que en el wireframe. En Dash, perder la cuenta de corchetes y paréntesis en el layout, que la página a veces no se actualizaba sola y tener que cuidar que los valores del return estuvieran en el mismo orden que los Output.
+
+**Pensando en cómo va a crecer su plataforma, ¿con cuál se quedan y por qué?**
+Nos quedamos con Streamlit. Con Streamlit el mismo tablero nos quedó en mucho menos código, así que avanzamos más rápido y es más fácil que todos en el equipo entendamos, expliquemos y modifiquemos lo que hicimos. Además, el tablero también lo vamos a mostrar a LeadSales y va a ir cambiando conforme avance el análisis de churn, y en Streamlit esos cambios son más rápidos de hacer. Dash nos daría más control sobre el diseño, pero para nuestro proyecto el diseño no es lo más importante, sino mostrar bien los datos y los resultados. Si más adelante necesitáramos muchas interacciones entre gráficas, sería más adecuado Dash.

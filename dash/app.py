@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
-from dash import Dash, dash_table, dcc, html
+from dash import Dash, Input, Output, dash_table, dcc, html
 
 # --- Estilos reutilizables ---
 FONDO = "#F4F6F9"
@@ -46,50 +46,17 @@ ESTILO_MENU_ACTIVO = {**ESTILO_MENU, "backgroundColor": "#DCE6FB", "color": AZUL
 RUTA = Path(__file__).parent.parent / "datos" / "panel_mensual.csv"
 datos = pd.read_csv(RUTA, parse_dates=["mes"])
 
-# Solo meses en los que la cuenta era cliente
+# Solo meses en los que la cuenta era cliente (lo pide el LEEME del paquete)
 datos = datos[datos["estado_en_mes"].isin(["activa", "baja_este_mes"])]
 # Columna de apoyo: True si la cuenta se dio de baja ese mes
 datos["es_baja"] = datos["estado_en_mes"] == "baja_este_mes"
 
-# --- Indicadores ---
-cuentas = datos["account_id"].nunique()
-bajas = int(datos["es_baja"].sum())
-churn = datos["es_baja"].mean() * 100
-mrr_perdido = datos[datos["es_baja"]]["mrr_usd"].sum()
-
-ultimo_mes = datos[datos["mes"] == datos["mes"].max()]
-en_mora = ultimo_mes[(ultimo_mes["estado_en_mes"] == "activa") & (ultimo_mes["en_morosidad"])]
-
-# --- Figuras ---
-por_mes = datos.groupby("mes", as_index=False)["es_baja"].mean()
-por_mes["churn_pct"] = por_mes["es_baja"] * 100
-fig_linea = px.line(por_mes, x="mes", y="churn_pct", markers=True,
-                    title="Churn mensual (%)")
-
-por_plan = datos.groupby("plan", as_index=False)["es_baja"].mean()
-por_plan["churn_pct"] = por_plan["es_baja"] * 100
-fig_plan = px.bar(por_plan, x="plan", y="churn_pct", title="Churn por plan (%)")
-
-por_segmento = datos.groupby("segmento", as_index=False)["es_baja"].mean()
-por_segmento["churn_pct"] = por_segmento["es_baja"] * 100
-fig_segmento = px.bar(por_segmento, x="segmento", y="churn_pct",
-                      title="Churn por segmento (%)")
-
-for f in (fig_linea, fig_plan, fig_segmento):
-    f.update_layout(margin=dict(l=10, r=10, t=50, b=10))
-
-# --- Tabla de ultimas bajas ---
-ultimas_bajas = datos[datos["es_baja"]].sort_values("mes", ascending=False)
-ultimas_bajas = ultimas_bajas[["account_id", "mes", "plan", "segmento", "mrr_usd"]].head(10)
-ultimas_bajas["mes"] = ultimas_bajas["mes"].dt.strftime("%Y-%m")
-
-
 # --- Funcion que devuelve un pedazo de arbol ---
-def tarjeta(titulo, valor):
+def tarjeta(titulo, id_valor):
     return html.Div([
         html.Div(titulo, style={"fontSize": "13px", "color": GRIS}),
-        html.Div(valor, style={"fontSize": "26px", "fontWeight": "600",
-                               "color": TINTA}),
+        html.Div(id=id_valor, style={"fontSize": "26px", "fontWeight": "600",
+                                     "color": TINTA}),
     ], style=ESTILO_TARJETA)
 
 
@@ -97,7 +64,7 @@ app = Dash(__name__)
 
 app.layout = html.Div([
 
-    # --- Barra lateral: menu y filtros ---
+    # --- Barra lateral: menu y filtros (todavia sin efecto) ---
     html.Div([
         html.Div("Leadsales", style={"backgroundColor": "#1F2328", "color": "white",
                                      "fontWeight": "600", "padding": "8px 16px",
@@ -133,6 +100,9 @@ app.layout = html.Div([
             value=sorted(datos["segmento"].unique()),
             multi=True,
         ),
+
+        # --- Aviso de seleccion vacia (lo llena el callback) ---
+        html.Div(id="aviso-vacio", style={"marginTop": "16px"}),
     ], style=ESTILO_BARRA),
 
     # --- Contenido principal ---
@@ -148,17 +118,15 @@ app.layout = html.Div([
 
         # --- Indicadores ---
         html.Div([
-            tarjeta("Cuentas", f"{cuentas:,}"),
-            tarjeta("Bajas en el periodo", f"{bajas:,}"),
-            tarjeta("Churn mensual promedio", f"{churn:.1f}%"),
-            tarjeta("MRR perdido (USD)", f"${mrr_perdido:,.0f}"),
+            tarjeta("Cuentas", "kpi-cuentas"),
+            tarjeta("Bajas en el periodo", "kpi-bajas"),
+            tarjeta("Churn mensual promedio", "kpi-churn"),
+            tarjeta("MRR perdido (USD)", "kpi-mrr"),
         ], style=ESTILO_FILA),
 
         # --- Aviso de cuentas en mora ---
         html.Div([
-            html.Div(str(len(en_mora)) + " cuentas activas estan en mora en el ultimo mes. "
-                     "Revisalas antes de que se den de baja.",
-                     style={"flex": "1", "color": "#92400E"}),
+            html.Div(id="texto-mora", style={"flex": "1", "color": "#92400E"}),
             html.Button("Ver cuentas", id="boton-ver-cuentas",
                         style={"backgroundColor": AZUL, "color": "white", "border": "none",
                                "borderRadius": "8px", "padding": "10px 24px",
@@ -168,21 +136,22 @@ app.layout = html.Div([
                   "marginBottom": "16px"}),
 
         # --- Grafica ancha ---
-        html.Div(dcc.Graph(figure=fig_linea),
+        html.Div(dcc.Graph(id="grafica-linea"),
                  style={**ESTILO_TARJETA, "marginBottom": "16px"}),
 
         # --- Dos graficas lado a lado ---
         html.Div([
-            html.Div(dcc.Graph(figure=fig_plan), style=ESTILO_TARJETA),
-            html.Div(dcc.Graph(figure=fig_segmento), style=ESTILO_TARJETA),
+            html.Div(dcc.Graph(id="grafica-plan"), style=ESTILO_TARJETA),
+            html.Div(dcc.Graph(id="grafica-segmento"), style=ESTILO_TARJETA),
         ], style=ESTILO_FILA),
 
         # --- Tabla de ultimas bajas ---
         html.Div([
             html.H4("Ultimas bajas", style={"color": TINTA, "marginTop": "0"}),
             dash_table.DataTable(
-                data=ultimas_bajas.to_dict("records"),
-                columns=[{"name": c, "id": c} for c in ultimas_bajas.columns],
+                id="tabla-bajas",
+                columns=[{"name": c, "id": c} for c in
+                         ["account_id", "mes", "plan", "segmento", "mrr_usd"]],
                 style_header={"backgroundColor": "#EEF0F3", "fontWeight": "600"},
                 style_cell={"textAlign": "left", "padding": "8px",
                             "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif"},
@@ -192,6 +161,90 @@ app.layout = html.Div([
     ], style=ESTILO_CONTENIDO),
 
 ], style=ESTILO_PAGINA)
+
+# --- Un solo callback para todo el tablero ---
+@app.callback(
+    Output("kpi-cuentas", "children"),
+    Output("kpi-bajas", "children"),
+    Output("kpi-churn", "children"),
+    Output("kpi-mrr", "children"),
+    Output("texto-mora", "children"),
+    Output("grafica-linea", "figure"),
+    Output("grafica-plan", "figure"),
+    Output("grafica-segmento", "figure"),
+    Output("tabla-bajas", "data"),
+    Output("aviso-vacio", "children"),
+    Input("filtro-plan", "value"),
+    Input("filtro-segmento", "value"),
+    Input("filtro-periodo", "start_date"),
+    Input("filtro-periodo", "end_date"),
+)
+def actualizar(planes, segmentos, inicio, fin):
+    filtrados = datos[
+        datos["plan"].isin(planes)
+        & datos["segmento"].isin(segmentos)
+        & datos["mes"].between(pd.to_datetime(inicio), pd.to_datetime(fin))
+    ]
+
+    # --- Seleccion vacia: salida anticipada con la misma cantidad de valores ---
+    if filtrados.empty:
+        vacia = px.scatter(title="Sin datos para los filtros seleccionados")
+        aviso = html.Div(
+            "No hay datos con esos filtros. Amplia la seleccion.",
+            style={"backgroundColor": "#FFF4E0", "color": "#A35E00",
+                   "padding": "12px 16px", "borderRadius": "6px",
+                   "fontWeight": "600"},
+        )
+        return "---", "---", "---", "---", "Sin datos con esos filtros.", vacia, vacia, vacia, [], aviso
+
+    # --- Indicadores ---
+    cuentas = filtrados["account_id"].nunique()
+    bajas = int(filtrados["es_baja"].sum())
+    churn = filtrados["es_baja"].mean() * 100
+    mrr_perdido = filtrados[filtrados["es_baja"]]["mrr_usd"].sum()
+
+    # --- Aviso de mora (ultimo mes del filtro) ---
+    ultimo_mes = filtrados[filtrados["mes"] == filtrados["mes"].max()]
+    en_mora = ultimo_mes[(ultimo_mes["estado_en_mes"] == "activa") & (ultimo_mes["en_morosidad"])]
+    texto_mora = (str(len(en_mora)) + " cuentas activas estan en mora en el ultimo mes. "
+                  "Revisalas antes de que se den de baja.")
+
+    # --- Figuras ---
+    por_mes = filtrados.groupby("mes", as_index=False)["es_baja"].mean()
+    por_mes["churn_pct"] = por_mes["es_baja"] * 100
+    fig_linea = px.line(por_mes, x="mes", y="churn_pct", markers=True,
+                        title="Churn mensual (%)")
+
+    por_plan = filtrados.groupby("plan", as_index=False)["es_baja"].mean()
+    por_plan["churn_pct"] = por_plan["es_baja"] * 100
+    fig_plan = px.bar(por_plan, x="plan", y="churn_pct", title="Churn por plan (%)")
+
+    por_segmento = filtrados.groupby("segmento", as_index=False)["es_baja"].mean()
+    por_segmento["churn_pct"] = por_segmento["es_baja"] * 100
+    fig_segmento = px.bar(por_segmento, x="segmento", y="churn_pct",
+                          title="Churn por segmento (%)")
+
+    for f in (fig_linea, fig_plan, fig_segmento):
+        f.update_layout(margin=dict(l=10, r=10, t=50, b=10))
+
+    # --- Tabla de ultimas bajas ---
+    ultimas_bajas = filtrados[filtrados["es_baja"]].sort_values("mes", ascending=False)
+    ultimas_bajas = ultimas_bajas[["account_id", "mes", "plan", "segmento", "mrr_usd"]].head(10)
+    ultimas_bajas["mes"] = ultimas_bajas["mes"].dt.strftime("%Y-%m")
+
+    return (
+        f"{cuentas:,}",
+        f"{bajas:,}",
+        f"{churn:.1f}%",
+        f"${mrr_perdido:,.0f}",
+        texto_mora,
+        fig_linea,
+        fig_plan,
+        fig_segmento,
+        ultimas_bajas.to_dict("records"),
+        None,
+    )
+
 
 if __name__ == "__main__":
     app.run(debug=True, port=8050)
