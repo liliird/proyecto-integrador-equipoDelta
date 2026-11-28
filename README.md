@@ -8,3 +8,6 @@ Nombre del proyecto: Apex OG
 - docs/ux: entregables de UX
 - docs/ui: entregables de UI
 - app: código de la plataforma
+
+### URL de prueba en Render:
+https://prueba-render-x4ec.onrender.com 
