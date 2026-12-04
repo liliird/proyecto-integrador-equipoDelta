@@ -1,0 +1,28 @@
+# Tema con los colores de LeadSales (los mismos del prototipo de Figma)
+[theme]
+base = "light"
+primaryColor = "#4941DF"
+backgroundColor = "#F7F7FC"
+secondaryBackgroundColor = "#EEEDFC"
+textColor = "#202B37"
+borderColor = "#DCD9F5"
+showWidgetBorder = true
+baseRadius = "medium"
+linkColor = "#4941DF"
+metricValueFontWeight = 700
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+dataframeHeaderBackgroundColor = "#EEEDFC"
+dataframeBorderColor = "#DCD9F5"
+blueColor = "#4941DF"
+blueBackgroundColor = "#EEEDFC"
+blueTextColor = "#2E27B5"
+violetColor = "#4941DF"
+chartCategoricalColors = ["#4941DF", "#F2683A", "#F5A524", "#287550", "#9AA3B5", "#0D0F61", "#C9C6FF"]
+chartSequentialColors = ["#EEEDFC", "#DCD9F5", "#C9C6FF", "#A9A4F5", "#8A83EE", "#6B62E6", "#4941DF", "#3A33C0", "#2B26A0", "#0D0F61"]
+
+[theme.sidebar]
+backgroundColor = "#0D0F61"
+secondaryBackgroundColor = "#1E2180"
+textColor = "#FFFFFF"
+primaryColor = "#6B62E6"
+borderColor = "#2E3192"
