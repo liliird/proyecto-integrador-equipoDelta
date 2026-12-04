@@ -82,10 +82,10 @@ cuentas.loc[cuentas["estado"] == "Ya la está atendiendo un KAM", "costo"] = 0
 # --- 4. Indicadores ---
 st.subheader("Este mes")
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Cuentas con alguna acción", f"{(cuentas['motivo'] != 'Sin señal').sum():,}")
-c2.metric("Las atiende el equipo", f"{(cuentas['estado'] == 'Atención del equipo').sum():,}")
-c3.metric("Sin cupo (mensaje automático)", f"{(cuentas['estado'] == 'Sin cupo: mensaje automático').sum():,}")
-c4.metric("Costo estimado del mes", f"${cuentas['costo'].sum():,.0f}", help="Costos por acción supuestos; falta validarlos")
+c1.metric("Cuentas con alguna acción", f"{(cuentas['motivo'] != 'Sin señal').sum():,}", border=True)
+c2.metric("Las atiende el equipo", f"{(cuentas['estado'] == 'Atención del equipo').sum():,}", border=True)
+c3.metric("Sin cupo (mensaje automático)", f"{(cuentas['estado'] == 'Sin cupo: mensaje automático').sum():,}", border=True)
+c4.metric("Costo estimado del mes", f"${cuentas['costo'].sum():,.0f}", help="Costos por acción supuestos; falta validarlos", border=True)
 st.badge("Los costos son un supuesto", color="orange")
 st.caption("Cada acción tiene un costo estimado (horas x tarifa) que falta confirmar con Finanzas. Todavía no sabemos "
            "cuántas bajas evita cada acción: eso es lo que medirá el piloto.")

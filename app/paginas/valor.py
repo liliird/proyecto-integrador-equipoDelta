@@ -5,9 +5,9 @@ import streamlit as st
 
 st.title("Valor y piloto: ¿cuánto podría valer y cómo lo comprobamos?")
 c1, c2, c3 = st.columns(3)
-c1.metric("Churn mensual (mediana mar-sep)", "7.13%")
-c2.metric("MRR que se conserva al mes", "91.3%", help="Retención bruta de ingreso (GRR) de referencia")
-c3.metric("Efectividad de las acciones", "Sin medir")
+c1.metric("Churn mensual (mediana mar-sep)", "7.13%", border=True)
+c2.metric("MRR que se conserva al mes", "91.3%", help="Retención bruta de ingreso (GRR) de referencia", border=True)
+c3.metric("Efectividad de las acciones", "Sin medir", border=True)
 
 # --- 1. Escenarios ---
 st.subheader("Tres escenarios de valor mensual")
@@ -33,7 +33,7 @@ meses = 3   # supuesto: una cuenta retenida se queda 3 meses más
 efectividad = np.linspace(0, 0.30, 61)
 valor = expuesto * cobertura * efectividad * meses - costo
 equilibrio = costo / (expuesto * cobertura * meses)
-st.metric("Efectividad mínima para no perder dinero", f"{equilibrio * 100:.1f}%")
+st.metric("Efectividad mínima para no perder dinero", f"{equilibrio * 100:.1f}%", border=True)
 fig = px.line(x=efectividad * 100, y=valor,
               labels={"x": "De cada 100 cuentas en riesgo atendidas, cuántas se retienen", "y": "Valor neto (USD al mes)"},
               title="Valor neto según la efectividad de las acciones")
