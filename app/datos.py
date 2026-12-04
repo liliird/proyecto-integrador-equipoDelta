@@ -8,13 +8,13 @@ import streamlit as st
 RAIZ = Path(__file__).parent.parent
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Cargando el modelo...")
 def cargar_modelo():
     # cache_resource: el modelo se carga una sola vez y se comparte entre todas las sesiones
     return joblib.load(RAIZ / "models" / "modelo_churn_v02.joblib")
 
 
-@st.cache_data
+@st.cache_data(show_spinner="Calculando el riesgo de cada cuenta...")
 def cargar_cuentas():
     # Las 2,059 cuentas activas al 31-oct con su probabilidad de baja a 30 días
     modelo = cargar_modelo()
@@ -26,13 +26,13 @@ def cargar_cuentas():
     return cuentas
 
 
-@st.cache_data
+@st.cache_data(show_spinner="Cargando datos...")
 def cargar_prueba():
     # Predicciones de agosto y septiembre (para las gráficas de desempeño del modelo)
     return pd.read_csv(RAIZ / "data" / "processed" / "predicciones_prueba.csv")
 
 
-@st.cache_data
+@st.cache_data(show_spinner="Cargando datos...")
 def cargar_bajas():
     # Bajas de marzo a octubre con su MRR asociado
     return pd.read_csv(RAIZ / "data" / "processed" / "bajas.csv", parse_dates=["fecha_inicio", "fecha_baja"])
