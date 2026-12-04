@@ -220,3 +220,6 @@ __marimo__/
 .venv/
 __pycache__/
 *.pyc
+
+# Datos originales de LeadSales: no se suben
+data/raw/
