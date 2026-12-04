@@ -42,9 +42,9 @@ top = por_grupo["tasa_pct"].iloc[-1]
 marcadas = prueba[prueba["p30"] >= 0.15]
 
 c1, c2, c3 = st.columns(3)
-c1.metric("Cancelaron en el 10% con más riesgo", f"{top:.1f}%", help="Probado en agosto y septiembre")
-c2.metric("Cancelaron en promedio", f"{promedio:.1f}%")
-c3.metric("Veces más que el promedio", f"{top / promedio:.1f}x")
+c1.metric("Cancelaron en el 10% con más riesgo", f"{top:.1f}%", help="Probado en agosto y septiembre", border=True)
+c2.metric("Cancelaron en promedio", f"{promedio:.1f}%", border=True)
+c3.metric("Veces más que el promedio", f"{top / promedio:.1f}x", border=True)
 
 fig = px.bar(por_grupo, x="grupo", y="tasa_pct", text=por_grupo["tasa_pct"].round(1),
              title="Cuentas que cancelaron, por grupo de riesgo (1 = menos riesgo, 10 = más riesgo)",
@@ -77,9 +77,9 @@ umbral = umbral_pct / 100
 st.session_state["umbral"] = umbral
 alto = cuentas[cuentas["p30"] >= umbral]
 c1, c2 = st.columns(2)
-c1.metric("Cuentas con riesgo alto", f"{len(alto):,}")
+c1.metric("Cuentas con riesgo alto", f"{len(alto):,}", border=True)
 c2.metric("MRR mensual en riesgo de esas cuentas", f"${alto['exposicion'].sum():,.0f}",
-          help="Probabilidad de cancelar x MRR, sumado")
+          help="Probabilidad de cancelar x MRR, sumado", border=True)
 cuentas["probabilidad_pct"] = cuentas["p30"] * 100
 fig = px.histogram(cuentas, x="probabilidad_pct", nbins=50,
                    title="¿Cuántas cuentas hay en cada nivel de riesgo?",
@@ -94,10 +94,10 @@ ordenadas = cuentas.sort_values("exposicion", ascending=False)
 cuenta = st.selectbox("Elige una cuenta (ordenadas de mayor a menor MRR en riesgo)", ordenadas["account_id"])
 fila = cuentas[cuentas["account_id"] == cuenta].iloc[0]
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Probabilidad de cancelar", f"{fila['p30'] * 100:.1f}%")
-c2.metric("MRR", f"${fila['mrr_m0']:,.0f}")
-c3.metric("MRR en riesgo", f"${fila['exposicion']:,.0f}")
-c4.metric("Plan", fila["plan_m0"])
+c1.metric("Probabilidad de cancelar", f"{fila['p30'] * 100:.1f}%", border=True)
+c2.metric("MRR", f"${fila['mrr_m0']:,.0f}", border=True)
+c3.metric("MRR en riesgo", f"${fila['exposicion']:,.0f}", border=True)
+c4.metric("Plan", fila["plan_m0"], border=True)
 # Aporte de cada señal = peso x valor de la cuenta comparado con el promedio
 z = modelo["escalador"].transform(cuentas.loc[[fila.name], modelo["columnas"]])[0]
 aporte = pd.DataFrame({"variable": modelo["columnas"], "aporte": z * modelo["modelo"].coef_[0]})
