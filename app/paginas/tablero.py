@@ -60,11 +60,11 @@ st.caption("Marzo a octubre de 2026. Las comparaciones muestran qué va junto co
 
 # --- Indicadores ---
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Cuentas", f"{filtrados['account_id'].nunique():,}")
-c2.metric("Cuentas que cancelaron", f"{len(bajas_f):,}")
-c3.metric("Churn mensual promedio", f"{filtrados['es_baja'].mean() * 100:.1f}%")
+c1.metric("Cuentas", f"{filtrados['account_id'].nunique():,}", border=True)
+c2.metric("Cuentas que cancelaron", f"{len(bajas_f):,}", border=True)
+c3.metric("Churn mensual promedio", f"{filtrados['es_baja'].mean() * 100:.1f}%", border=True)
 c4.metric("MRR mensual que se fue", f"${bajas_f['mrr_baja'].sum():,.0f}",
-          help="MRR del último mes activo de cada cuenta que canceló")
+          help="MRR del último mes activo de cada cuenta que canceló", border=True)
 
 # --- Aviso de cuentas en mora (último mes del filtro) ---
 ultimo_mes = filtrados[filtrados["mes"] == filtrados["mes"].max()]
@@ -124,4 +124,3 @@ with st.expander("Últimas cuentas que cancelaron", expanded=False):
     ultimas = ultimas[["account_id", "fecha_baja", "plan", "segmento", "mrr_baja"]]
     ultimas.columns = ["Cuenta", "Fecha de baja", "Plan", "Segmento", "MRR (USD)"]
     st.dataframe(ultimas, width="stretch", hide_index=True)
-
